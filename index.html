@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Romantic Birthday Surprise</title>
+
+<style>
+:root{
+  --pink:#ff4f8b;
+  --pink2:#ff7eb3;
+  --purple:#8e44ff;
+  --dark:#111;
+  --glass:rgba(255,255,255,.12);
+  --white:#fff;
+}
+
+/* EASY EDIT AREA */
+body{
+  font-family: "Poppins", "Segoe UI", sans-serif;
+}
+#finalPage{
+  --bg:url(gift.png);
+}
+/* ---------------- */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+body{
+  background:linear-gradient(135deg,#ff7eb3,#ff758c,#9b59ff);
+  color:#fff;
+}
+
+.screen{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  transition:1s ease;
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:scale(1.05);
+}
+
+.card{
+  width:min(92vw,520px);
+  background:rgba(255,255,255,.14);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:28px;
+  padding:38px 28px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+  position:relative;
+}
+
+h1{
+  font-size:clamp(2rem,6vw,3rem);
+  line-height:1.2;
+}
+
+.sub{
+  margin-top:12px;
+  opacity:.9;
+  font-size:1rem;
+}
+
+.row{
+  margin-top:34px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  flex-wrap:nowrap;
+  position:relative;
+  min-height:62px;
+}
+
+.btn{
+  border:none;
+  padding:15px 28px;
+  min-width:140px;
+  border-radius:999px;
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:.25s ease;
+  box-shadow:0 12px 24px rgba(0,0,0,.2);
+}
+
+.btn:hover{
+  transform:translateY(-2px) scale(1.03);
+}
+
+.yes{
+  background:linear-gradient(135deg,#ff4f8b,#ff7eb3);
+  color:#fff;
+}
+
+.no{
+  background:rgba(255,255,255,.18);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.2);
+}
+
+.message{
+  margin-top:18px;
+  min-height:28px;
+  font-weight:600;
+  color:#ffe8f2;
+}
+
+input{
+  width:100%;
+  margin-top:24px;
+  padding:16px 18px;
+  border:none;
+  outline:none;
+  border-radius:16px;
+  font-size:1rem;
+  background:rgba(255,255,255,.92);
+}
+
+.submit{
+  margin-top:16px;
+  width:100%;
+  background:linear-gradient(135deg,#ff4f8b,#9b59ff);
+  color:#fff;
+}
+
+.error{
+  margin-top:14px;
+  min-height:24px;
+  color:#ffd5dd;
+}
+
+#heartBlast{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:50;
+}
+
+.popHeart{
+  position:absolute;
+  left:50%;
+  top:50%;
+  font-size:26px;
+  animation:blast 1.4s ease-out forwards;
+}
+
+@keyframes blast{
+  from{
+    transform:translate(-50%,-50%) scale(.3);
+    opacity:1;
+  }
+  to{
+    transform:translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(2.1) rotate(360deg);
+    opacity:0;
+  }
+}
+
+#finalPage{
+  background:
+  linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+  var(--bg) center/cover no-repeat;
+  text-align:center;
+}
+
+.final-content{
+  max-width:760px;
+  padding:20px;
+  animation:fadeUp 1.4s ease;
+  position:relative;
+  z-index:2;
+}
+
+.final-content h2{
+  font-size:clamp(2.2rem,7vw,4.2rem);
+  text-shadow:0 0 14px rgba(255,120,180,.8);
+  line-height:1.2;
+}
+
+.final-content p{
+  margin-top:22px;
+  font-size:clamp(1rem,3vw,1.35rem);
+  line-height:1.8;
+  color:#fff4f8;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.floatHeart,.spark{
+  position:absolute;
+  bottom:-40px;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+}
+
+.floatHeart{
+  font-size:24px;
+}
+
+.spark{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 12px #fff;
+}
+
+@keyframes floatUp{
+  from{
+    transform:translateY(0) scale(.8);
+    opacity:0;
+  }
+  20%{opacity:1;}
+  to{
+    transform:translateY(-110vh) scale(1.3);
+    opacity:0;
+  }
+}
+
+@media (max-width:520px){
+  .btn{
+    min-width:120px;
+    padding:14px 18px;
+    font-size:.95rem;
+  }
+  .row{
+    gap:12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST SCREEN -->
+<section class="screen" id="loveScreen">
+  <div class="card" id="mainCard">
+    <h1>Do you love me? ❤️</h1>
+    <div class="sub">Answer honestly... I'll know 👀</div>
+
+    <!-- IMPORTANT: same row -->
+    <div class="row" id="btnRow">
+      <button class="btn yes" id="yesBtn">Yes 😍</button>
+      <button class="btn no" id="noBtn">No 😢</button>
+    </div>
+
+    <div class="message" id="funnyMsg"></div>
+  </div>
+</section>
+
+<!-- PASSWORD SCREEN -->
+<section class="screen hidden" id="passwordScreen">
+  <div class="card">
+    <h1 style="font-size:2.1rem;">Enter Password 🔐</h1>
+
+    <input type="password" id="passwordInput" placeholder="Enter password..." />
+    <button class="btn submit" id="submitPass">Submit</button>
+
+    <div class="error" id="errorMsg"></div>
+  </div>
+</section>
+
+<!-- HEART BLAST -->
+<div id="heartBlast"></div>
+
+<!-- FINAL PAGE -->
+<section class="screen hidden" id="finalPage">
+  <div class="final-content">
+    <h2>🎉 Wishing You The Happiest Birthday My Dear ❤️ 🎉</h2>
+    <p>
+      Wishing you a day filled with love,laughter,and all the happiness you deserve.<br>
+      May this new year of your life bering success,good health, and beautiful memories.<br>
+      Enjoy your special day to the fullest.
+    </p>
+  </div>
+</section>
+
+<script>
+const PASSWORD = "AS2604";
+
+/* ELEMENTS */
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const loveScreen = document.getElementById("loveScreen");
+const passwordScreen = document.getElementById("passwordScreen");
+const finalPage = document.getElementById("finalPage");
+const submitPass = document.getElementById("submitPass");
+const passwordInput = document.getElementById("passwordInput");
+const errorMsg = document.getElementById("errorMsg");
+const blastWrap = document.getElementById("heartBlast");
+const card = document.getElementById("mainCard");
+
+/* ---------------- NO BUTTON ---------------- */
+
+let clickCount = 0;
+
+const noTexts = [
+  "No 😢",
+  "Please No koro na 😢",
+  "Arre baba Yes e click koro 😆",
+  "No te ki ache bolo 😏",
+  "Abar No? Amar mon bhenge jacche 💔",
+  "Last warning 😆",
+  "Tumi No click korte parbe na 😜"
+];
+
+noBtn.addEventListener("click", firstClick);
+
+function firstClick(e){
+  e.preventDefault();
+
+  clickCount = 1;
+  noBtn.innerHTML = noTexts[1];
+
+  noBtn.removeEventListener("click", firstClick);
+
+  noBtn.addEventListener("mouseenter", dodgeNo);
+  noBtn.addEventListener("click", dodgeNo);
+  noBtn.addEventListener("touchstart", dodgeNo);
+}
+
+function dodgeNo(e){
+  e.preventDefault();
+
+  clickCount++;
+
+  if(clickCount >= noTexts.length){
+    clickCount = noTexts.length - 1;
+  }
+
+  noBtn.innerHTML = noTexts[clickCount];
+
+  moveNo();
+}
+
+function moveNo(){
+
+  const cardRect = card.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+
+  const maxX = cardRect.width - btnRect.width - 20;
+  const maxY = cardRect.height - btnRect.height - 20;
+
+  const x = Math.random() * maxX;
+  const y = 120 + Math.random() * (maxY - 100);
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.style.transition = "0.35s ease";
+}
+
+/* ---------------- YES BUTTON ---------------- */
+
+yesBtn.onclick = () => {
+  loveScreen.classList.add("hidden");
+
+  setTimeout(() => {
+    passwordScreen.classList.remove("hidden");
+  }, 500);
+};
+
+/* ---------------- PASSWORD ---------------- */
+
+submitPass.onclick = checkPass;
+
+passwordInput.addEventListener("keydown", (e)=>{
+  if(e.key === "Enter") checkPass();
+});
+
+function checkPass(){
+
+  if(passwordInput.value === PASSWORD){
+
+    errorMsg.textContent = "";
+
+    heartExplosion();
+
+    passwordScreen.classList.add("hidden");
+
+    setTimeout(()=>{
+      finalPage.classList.remove("hidden");
+      startFinalEffects();
+    },1400);
+
+  }else{
+    errorMsg.textContent = "Wrong password 😢 Try again!";
+  }
+}
+
+/* ---------------- HEART BLAST ---------------- */
+
+function heartExplosion(){
+
+  for(let i=0;i<45;i++){
+
+    const h = document.createElement("div");
+
+    h.className = "popHeart";
+    h.innerHTML = "❤️";
+
+    h.style.setProperty("--x",(Math.random()*700-350)+"px");
+    h.style.setProperty("--y",(Math.random()*700-350)+"px");
+
+    blastWrap.appendChild(h);
+
+    setTimeout(()=>h.remove(),1500);
+  }
+}
+
+/* ---------------- FINAL EFFECT ---------------- */
+
+function startFinalEffects(){
+
+  setInterval(createHeart, 350);
+  setInterval(createSpark, 220);
+}
+
+function createHeart(){
+
+  const h = document.createElement("div");
+
+  h.className = "floatHeart";
+  h.innerHTML = "❤️";
+
+  h.style.left = Math.random()*100 + "vw";
+  h.style.animationDuration = (5 + Math.random()*4)+"s";
+
+  finalPage.appendChild(h);
+
+  setTimeout(()=>h.remove(),9000);
+}
+
+function createSpark(){
+
+  const s = document.createElement("div");
+
+  s.className = "spark";
+
+  s.style.left = Math.random()*100 + "vw";
+  s.style.animationDuration = (4 + Math.random()*3)+"s";
+
+  finalPage.appendChild(s);
+
+  setTimeout(()=>s.remove(),8000);
+}
+</script>
+</body>
+</html>       
